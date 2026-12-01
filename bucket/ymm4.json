@@ -1,10 +1,10 @@
 {
-    "version": "4.57.0.1",
+    "version": "4.58.0.0",
     "description": "動画編集ソフト「ゆっくりMovieMaker4」",
     "homepage": "https://manjubox.net/ymm4/",
     "license": "Unknown",
-    "url": "https://github.com/manju-summoner/YukkuriMovieMaker4/releases/download/v4.57.0.1/YukkuriMovieMaker_v4.57.0.1.zip",
-    "hash": "4e609af08fcbbc7116657b4b4ec900110bbe225154ec6db16bfc462f947f156c",
+    "url": "https://github.com/manju-summoner/YukkuriMovieMaker4/releases/download/v4.58.0.0/YukkuriMovieMaker_v4.58.0.0.zip",
+    "hash": "1af88e739aeaf0831a8867895163c22f396ee2f7f1ae6ad9cd065afed0d349aa",
     "bin": [
         [
             "YukkuriMovieMaker.exe",
