@@ -1,0 +1,71 @@
+{
+    "architecture": {
+        "64bit": {
+            "hash": "166372a39f5ca758be2b8a9ec75c9bfc97a393f1292cf54ea0ec1bf243d452b8",
+            "url": "https://github.com/koyasi777/mozkey/releases/download/v1.4.0/Mozkey_v1.4.0_windows_x64.msi#/mozkey.msi_"
+        },
+        "arm64": {
+            "hash": "9d4b3fcea224b0dd22666fb7205252f80a9003c11db0f671379140f0e6be454b",
+            "url": "https://github.com/koyasi777/mozkey/releases/download/v1.4.0/Mozkey_v1.4.0_windows_arm64.msi#/mozkey.msi_"
+        }
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "hash": {
+                    "regex": "([a-fA-F0-9]{64})\\s+Mozkey_v[\\d.]+_windows_x64\\.msi",
+                    "url": "https://github.com/koyasi777/mozkey/releases/download/v$version/SHA256SUMS.txt"
+                },
+                "url": "https://github.com/koyasi777/mozkey/releases/download/v$version/Mozkey_v$version_windows_x64.msi#/mozkey.msi_"
+            },
+            "arm64": {
+                "hash": {
+                    "regex": "([a-fA-F0-9]{64})\\s+Mozkey_v[\\d.]+_windows_arm64\\.msi",
+                    "url": "https://github.com/koyasi777/mozkey/releases/download/v$version/SHA256SUMS.txt"
+                },
+                "url": "https://github.com/koyasi777/mozkey/releases/download/v$version/Mozkey_v$version_windows_arm64.msi#/mozkey.msi_"
+            }
+        }
+    },
+    "checkver": {
+        "github": "https://github.com/koyasi777/mozkey"
+    },
+    "description": "Japanese IME based on Mozc with live conversion and local Zenz correction",
+    "homepage": "https://koyasi777.com/mozkey/",
+    "installer": {
+        "script": [
+            "$msi = Join-Path $dir 'mozkey.msi'",
+            "if (Test-Path $msi) { Remove-Item $msi -Force }",
+            "Rename-Item (Join-Path $dir $fname) 'mozkey.msi'",
+            "$log = Join-Path $dir 'install.log'",
+            "$proc = Start-Process msiexec.exe -ArgumentList @('/i', \"`\"$msi`\"\", '/qn', '/norestart', '/l*v', \"`\"$log`\"\") -Verb RunAs -Wait -PassThru",
+            "$status = $null",
+            "if (Test-Path $log) { $m = Select-String -Path $log -Pattern 'Installation success or error status: (\\d+)' | Select-Object -Last 1; if ($m) { $status = [int]$m.Matches[0].Groups[1].Value } }",
+            "if ($null -eq $status) { try { $status = $proc.ExitCode } catch { } }",
+            "if ($status -eq 3010) { Write-Host 'Mozkey installed. A restart is required to complete the installation.' }",
+            "elseif ($status -ne 0) { throw \"Mozkey MSI installation failed (status: $status). See $log\" }"
+        ]
+    },
+    "license": "BSD-3-Clause",
+    "notes": [
+        "Mozkey is an IME and is installed system-wide by its MSI installer, so a UAC prompt appears during install, update and uninstall.",
+        "After installing or updating, select Mozkey with Win+Space. If it does not appear, sign in again or restart Windows.",
+        "Back up your user dictionary before updating. Avoid 'scoop update *' so the IME is not updated in the middle of your work; use 'scoop status' to check and 'scoop update mozkey' to update it alone."
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $msi = Join-Path $dir 'mozkey.msi'",
+            "    $log = Join-Path $dir 'uninstall.log'",
+            "    $proc = Start-Process msiexec.exe -ArgumentList @('/x', \"`\"$msi`\"\", '/qn', '/norestart', '/l*v', \"`\"$log`\"\") -Verb RunAs -Wait -PassThru",
+            "    $status = $null",
+            "    if (Test-Path $log) { $m = Select-String -Path $log -Pattern 'Removal success or error status: (\\d+)' | Select-Object -Last 1; if ($m) { $status = [int]$m.Matches[0].Groups[1].Value } }",
+            "    if ($null -eq $status) { try { $status = $proc.ExitCode } catch { } }",
+            "    if ($status -eq 3010) { Write-Host 'Mozkey uninstalled. A restart is required to complete the removal.' }",
+            "    elseif ($status -eq 1605) { Write-Host 'Mozkey was not installed; nothing to remove.' }",
+            "    elseif ($status -ne 0) { throw \"Mozkey MSI uninstallation failed (status: $status). See $log\" }",
+            "}"
+        ]
+    },
+    "version": "1.4.0"
+}
